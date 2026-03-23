@@ -236,7 +236,7 @@ main {
   border-radius: .3rem;
 }
 
-.todos__todo-button:hover > svg {
+.todos__todo-button--delete:hover > svg {
   fill: var(--red);
 }
 
