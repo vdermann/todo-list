@@ -154,7 +154,7 @@ main {
   margin-bottom: 3rem;
 }
 
-.priority-button {
+.todos__filter-button {
   background-color: var(--bg-priority);
   padding: 0.5rem 0.65rem;
   font-size: var(--font-size-sm);
@@ -162,20 +162,20 @@ main {
   border-bottom: 2px solid transparent;
 }
 
-.priority-button:hover {
+.todos__filter-button:hover {
   background-color: var(--hv-priority); /* just to add a shadow */
   border-bottom: 2px solid var(--white);
 }
 
-.priority-button:nth-child(2):hover {
+.todos__filter-button--low-priority:hover {
   border-bottom: 2px solid var(--green);
 }
 
-.priority-button:nth-child(3):hover {
+.todos__filter-button--medium-priority:hover {
   border-bottom: 2px solid var(--yellow);
 }
 
-.priority-button:nth-child(4):hover {
+.todos__filter-button--high-priority:hover {
   border-bottom: 2px solid var(--red);
 }
 
@@ -188,7 +188,7 @@ main {
   font-size: var(--font-size-lg);
 }
 
-.todos__button-delete {
+.todos__button--delete {
   background-color: transparent;
   align-self: self-end;
   margin-bottom: .28rem;
@@ -199,14 +199,14 @@ main {
 }
 
 /* todos section */
-.todos-container {
+.todos__container {
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
 
 /* todos cards */
-.todo-card {
+.todos__todo {
   display: flex; 
   justify-content: space-between;
   align-items: center;
@@ -214,21 +214,21 @@ main {
   padding: 1.3rem;
 }
 
-.todo-card:hover {
+.todos__todo:hover {
   background-color: var(--hv-card);
 }
 
-.todo-info > p:first-child {
+.todo__todo-information > p:first-child {
   font-size: var(--font-size-xs);
   margin-bottom: .2rem;
 }
 
-.todo-info > p:last-child {
+.todo__todo-information > p:last-child {
   font-weight: bold;
 }
 
 /* todos buttons */
-.right-wrapper > .todo-button {
+.todos__right-container > .todos__todo-button {
   margin-top: .2rem;
   background-color: var(--blue);
   padding: 0.3rem;
@@ -236,11 +236,11 @@ main {
   border-radius: .3rem;
 }
 
-.todo-button.delete:hover > svg {
+.todos__todo-button:hover > svg {
   fill: var(--red);
 }
 
-.right-wrapper > .todo-button:hover {
+.todos__right-container > .todos__todo-button:hover {
   background-color: var(--bg-checkbox);
 }
 
@@ -279,16 +279,16 @@ input[type="checkbox"]:checked::before {
 }
 
 /* priority colors */
-.high-priority {
-  border-bottom: 2px solid var(--red);
+.todos__todo--low-priority {
+  border-bottom: 2px solid var(--green);
 }
 
-.medium-priority {
+.todos__todo--medium-priority {
   border-bottom: 2px solid var(--yellow);
 }
 
-.low-priority {
-  border-bottom: 2px solid var(--green);
+.todos__todo--high-priority {
+  border-bottom: 2px solid var(--red);
 }
 
 
@@ -309,7 +309,7 @@ dialog::backdrop {
   backdrop-filter: blur(5px); 
 }
 
-.modal-header {
+.modal__header {
   display: flex;
   justify-content: space-between;
   padding: 1.2rem 2rem;
@@ -325,7 +325,7 @@ dialog::backdrop {
   }
 }
 
-.modal-content {
+.modal__content {
   display: flex;
   flex-direction: column;
   padding: 1.2rem 2rem;
@@ -358,7 +358,7 @@ dialog::backdrop {
   }
 }
 
-.modal-buttons {
+.modal__buttons {
   display: flex;
   padding: 0rem 2rem 1.2rem;
   gap: 1rem;
