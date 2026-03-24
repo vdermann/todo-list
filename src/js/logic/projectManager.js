@@ -1,6 +1,6 @@
 import { Project } from "./project";
 
-export const projectManager = () => {
+export const projectManager = (() => {
   const projects = [];
 
   const addProject = (projectTitle) => {
@@ -23,4 +23,4 @@ export const projectManager = () => {
     getListOfProjects,
     getProject
   }
-};
+})();
