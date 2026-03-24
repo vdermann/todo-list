@@ -1,4 +1,4 @@
-const sidebarView = (() => {
+export const sidebarView = (() => {
   const createSidebar = () => {
     const aside = document.createElement("aside");
     aside.classList.add("sidebar");
@@ -22,7 +22,6 @@ const sidebarView = (() => {
     return li;
   };
 
-  
   // Sections.
   const createButtonsSection = () => {
     const container = document.createElement("div");
@@ -91,6 +90,8 @@ const sidebarView = (() => {
       createHomeSection(),
       createProjectsSection(projects)
     );
+
+    return sidebar;
   };
 
   return { render }

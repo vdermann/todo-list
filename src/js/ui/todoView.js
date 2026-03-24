@@ -127,6 +127,8 @@ export const todoView = (() => {
       createHeader(title),
       createTodosContainer(todos)
     );
+
+    return todosRoot;
   };
 
   return { render };
