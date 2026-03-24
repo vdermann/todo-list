@@ -8,21 +8,21 @@ const sidebarView = (() => {
   // Button Generator.
   const createButton = (text, id) => {
     const button = document.createElement("button");
-    button.textContent = text;
-    button.setAttribute("id", id);
     button.classList.add("sidebar__button");
+    button.textContent = text;
+    button.dataset.id = id;
     return button;
   };
   // List Item Generator.
   const createListItem = (text, id) => {
     const li = document.createElement("li");
-    li.textContent = text;
-    li.setAttribute("id", id);
     li.classList.add("sidebar__item");
+    li.textContent = text;
+    li.dataset.id = id;
     return li;
   };
 
-
+  
   // Sections.
   const createButtonsSection = () => {
     const container = document.createElement("div");
@@ -36,6 +36,8 @@ const sidebarView = (() => {
     return container;
   };
 
+
+  // HOME.
   const createHomeSection = () => {
     const section = document.createElement("div");
     section.classList.add("sidebar__section");
@@ -47,7 +49,6 @@ const sidebarView = (() => {
     const list = document.createElement("ul");
     list.classList.add("sidebar__list");
 
-    // Recordatorio: Cambiar/refactorizar el código para que utilice los proyectos reales.
     list.append(
       createListItem("all", "all"), 
       createListItem("today", "today")
@@ -58,7 +59,9 @@ const sidebarView = (() => {
     return section
   };
 
-  const createProjectsSection = () => { // Recordatorio: quizá reciba projects, de project.js, como parámetro.
+
+  // PROJECTS.
+  const createProjectsSection = (projects) => {
     const section = document.createElement("div");
     section.classList.add("sidebar__section");
 
@@ -69,29 +72,27 @@ const sidebarView = (() => {
     const list = document.createElement("ul");
     list.classList.add("sidebar__list");
     
-    list.append(
-      createListItem("study", study) // Recordatorio: Cambiar/refactorizar el código para que utilice los proyectos reales.
-    );
+    projects.forEach(project => {
+      const data = project.getProjectData();
+      list.append(createListItem(data.title, data.id));
+    });
 
     section.append(title, list);
 
     return section;
   };
 
-
-  // Main render.
-  const render = () => {
-    const root = document.querySelector("#app");
-
+  
+  // MAIN RENDER.
+  const render = (projects) => {
     const sidebar = createSidebar();
     sidebar.append(
       createButtonsSection(),
       createHomeSection(),
-      createProjectsSection()
+      createProjectsSection(projects)
     );
-
-    root.appendChild(sidebar);
   };
 
   return { render }
+
 })();
