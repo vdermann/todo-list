@@ -1,4 +1,4 @@
-const todoView = (() => {
+export const todoView = (() => {
   const createTodosRoot = () => {
     const todosRoot = document.createElement("div");
     todosRoot.classList.add("todos");
@@ -25,7 +25,7 @@ const todoView = (() => {
     left.append(title, deleteBtn);
 
     // Right section.
-    const right = document-createElement("div");
+    const right = document.createElement("div");
     right.classList.add("todos__right-container");
 
     const filters = ["all", "low", "medium", "high"];
@@ -86,7 +86,7 @@ const todoView = (() => {
 
     const createButton = (type) => {
       const btn = document.createElement("button");
-      btn.classList.add(`todos__todo-button todos__todo-button--${type}`)
+      btn.classList.add("todos__todo-button", `todos__todo-button--${type}`)
       btn.dataset.action = type;
       return btn;
     }
@@ -114,7 +114,7 @@ const todoView = (() => {
 
     return container;
   }
-  
+
 
   // MAIN RENDER.
   const render = (project) => {
