@@ -6,6 +6,7 @@ export const projectManager = (() => {
   const addProject = (projectTitle) => {
     const newProject = Project(projectTitle);
     projects.push(newProject);
+    return newProject;
   }
 
   const deleteProject = (projectId) => {
