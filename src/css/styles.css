@@ -179,7 +179,7 @@ main {
   border-bottom: 2px solid var(--red);
 }
 
-.todos__left-container {
+.todos__left-container, .todos__right-container {
   display: flex;
   gap: 1rem;
 }
