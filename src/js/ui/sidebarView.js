@@ -60,7 +60,7 @@ export const sidebarView = (() => {
 
 
   // PROJECTS.
-  const createProjectsSection = (projects) => {
+  const createProjectsSection = (listOfProjects) => {
     const section = document.createElement("div");
     section.classList.add("sidebar__section");
 
@@ -71,7 +71,7 @@ export const sidebarView = (() => {
     const list = document.createElement("ul");
     list.classList.add("sidebar__list");
     
-    projects.forEach(project => {
+    listOfProjects.forEach(project => {
       const data = project.getProjectData();
       list.append(createListItem(data.title, data.id));
     });
@@ -83,12 +83,12 @@ export const sidebarView = (() => {
 
   
   // MAIN RENDER.
-  const render = (projects) => {
+  const render = (listOfProjects) => {
     const sidebar = createSidebar();
     sidebar.append(
       createButtonsSection(),
       createHomeSection(),
-      createProjectsSection(projects)
+      createProjectsSection(listOfProjects)
     );
 
     return sidebar;
