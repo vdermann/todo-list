@@ -1,3 +1,5 @@
+import { lazy } from "react";
+
 const modalView = (() => {
 
   // Construction of the fields.
@@ -29,16 +31,23 @@ const modalView = (() => {
   const createSelect = (id, options, selectedValue = "") => {
     const select = document.createElement("select");
     select.id = id;
+    options.forEach(({value, label}) => {
+      const opt = document.createElement("option");
+      opt.value = value;
+      opt.textContent = label;
+      if (value === selectedValue) opt.selected = true;
+      select.append(opt);
+    });
+    return select;
   }
 
-
-  // Button Generator.
   const createButton = (text, id) => {
     const button = document.createElement("button");
     button.textContent = text;
     button.id = id;
     return button;
   };
+
 
   // SECTIONS.
   // Header.
@@ -76,19 +85,58 @@ const modalView = (() => {
 
 
   // TASK MODAL.
-  const openTaskModal = () => {
+  const openTaskModal = (projects) => {
     const dialog = document.createElement("dialog");
-    dialog.id = "addTaskModal";
+    dialog.id = "taskModal";
     const form = document.createElement("form");
     form.id = "taskForm";
     form.method = "dialog";
+
+    const header = createHeaderSection();
+    const content = createContentSection();
+    
+    const titleInput = createInput("text", "taskTitle", "");
+    const descriptionInput = createTextarea("taskDescription", "");
+    const dateInput = createInput("date", "taskDueDate");
+
+    const prioritySelect = createSelect(
+      "taskPriority",
+      [
+        {value: "low", label: "low"},
+        {value: "medium", label: "medium"},
+        {value: "high", label: "high"}
+      ],
+      "low"
+    )
+
+    const projectOptions = projects.map(p => {
+      const {id, title} = p.getProjectData();
+      return {value: id, label: title};
+    })
+
+    const projectSelect = createSelect(
+      "taskProject",
+      projectOptions,
+      ""        // temporarily.
+    )
+
+    content.append(
+      createField("title", titleInput),
+      createField("description", descriptionInput),
+      createField("due date", dateInput),
+      createField("priority", prioritySelect),
+      createField("project", projectSelect)
+    )
   } 
 
 
   // PROJECT MODAL.
   const openProjectModal = () => {
     const dialog = document.createElement("dialog");
+    dialog.id = "projectModal"
     const form = document.createElement("form");
+    form.id = "projectForm";
+    form.method = "dialog";
     
   }
 

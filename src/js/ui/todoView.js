@@ -7,7 +7,7 @@ export const todoView = (() => {
 
 
   // HEADER.
-  const createHeader = (projectName) => {
+  const createHeader = (projectTitle) => {
     const wrapper = document.createElement("div");
     wrapper.classList.add("todos__details");
 
@@ -17,7 +17,7 @@ export const todoView = (() => {
     
     const title = document.createElement("h2");
     title.classList.add("todos__title");
-    title.textContent = projectName;
+    title.textContent = projectTitle;
 
     const deleteBtn = document.createElement("button");
     deleteBtn.classList.add("todos__button--delete");
@@ -55,7 +55,7 @@ export const todoView = (() => {
 
     const card = document.createElement("div");
     card.classList.add("todos__todo", `todos__todo--${data.priority}-priority`);
-    card.dataset.id = id;
+    card.dataset.id = data.id;
 
     // Left section.
     const left = document.createElement("div");

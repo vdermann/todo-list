@@ -22,7 +22,8 @@ export const sidebarView = (() => {
     return li;
   };
 
-  // Sections.
+  // SECTIONS.
+  // Buttons.
   const createButtonsSection = () => {
     const container = document.createElement("div");
     container.classList.add("sidebar__buttons");
@@ -36,7 +37,7 @@ export const sidebarView = (() => {
   };
 
 
-  // HOME.
+  // Home.
   const createHomeSection = () => {
     const section = document.createElement("div");
     section.classList.add("sidebar__section");
@@ -59,7 +60,7 @@ export const sidebarView = (() => {
   };
 
 
-  // PROJECTS.
+  // Projects.
   const createProjectsSection = (listOfProjects) => {
     const section = document.createElement("div");
     section.classList.add("sidebar__section");
