@@ -24,14 +24,17 @@ export const sidebarView = (() => {
 
   // SECTIONS.
   // Buttons.
-  const createButtonsSection = () => {
+  const createButtonsSection = (callbacks) => {
     const container = document.createElement("div");
     container.classList.add("sidebar__buttons");
 
-    container.append(
-      createButton("task", "addTaskBtn"),
-      createButton("project", "addProjectBtn")
-    );
+    const taskBtn = createButton("task", "addTaskBtn");
+    const projectBtn = createButton("project", "addProjectBtn");
+
+    taskBtn.addEventListener("click", () => callbacks.onAddTask());
+    projectBtn.addEventListener("click", () => callbacks.onAddProject());
+
+    container.append(taskBtn, projectBtn);
 
     return container;
   };
@@ -84,10 +87,10 @@ export const sidebarView = (() => {
 
   
   // MAIN RENDER.
-  const render = (listOfProjects) => {
+  const render = (listOfProjects, callbacks) => {
     const sidebar = createSidebar();
     sidebar.append(
-      createButtonsSection(),
+      createButtonsSection(callbacks),
       createHomeSection(),
       createProjectsSection(listOfProjects)
     );
