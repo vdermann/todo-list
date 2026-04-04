@@ -1,10 +1,4 @@
 export const sidebarView = (() => {
-  const createSidebar = () => {
-    const aside = document.createElement("aside");
-    aside.classList.add("sidebar");
-    return aside;
-  }
-
   // Button Generator.
   const createButton = (text, id) => {
     const button = document.createElement("button");
@@ -88,14 +82,16 @@ export const sidebarView = (() => {
   
   // MAIN RENDER.
   const render = (listOfProjects, callbacks) => {
-    const sidebar = createSidebar();
-    sidebar.append(
+    const root = document.createElement("aside");
+    root.classList.add("sidebar");
+
+    root.append(
       createButtonsSection(callbacks),
       createHomeSection(),
       createProjectsSection(listOfProjects)
     );
 
-    return sidebar;
+    return root;
   };
 
   return { render }
