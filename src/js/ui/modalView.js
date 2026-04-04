@@ -1,8 +1,5 @@
-import { lazy } from "react";
-
-const modalView = (() => {
-
-  // Construction of the fields.
+export const modalView = (() => {
+  // Creation of the fields.
   const createField = (labelText, element) => {
     const p = document.createElement("p");
     const label = document.createElement("label");
@@ -12,6 +9,7 @@ const modalView = (() => {
     return p;
   }
 
+  // Inputs Generators.
   const createInput = (type, id, value = "") => {
     const input = document.createElement("input");
     input.type = type;
@@ -51,19 +49,20 @@ const modalView = (() => {
 
   // SECTIONS.
   // Header.
-  const createHeaderSection = () => {
+  const createHeaderSection = (titleText) => {
     const header = document.createElement("div");
     header.classList.add("modal__header");
     
     const title = document.createElement("h3");
-    title.textContent = "add task";
+    title.textContent = titleText;
     const button = document.createElement("button");
-    button.textContent = "x";                      // temporarily.
+    button.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#f5f5f5"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>`;
 
     header.append(title, button);
     return header;
   }
 
+  // Content.
   const createContentSection = () => {
     const container = document.createElement("div");
     container.classList.add("modal__content");
@@ -72,6 +71,7 @@ const modalView = (() => {
     return container;
   }
 
+  // Buttons.
   const createButtonsSection = () => {
     const container = document.createElement("div");
     container.classList.add("modal__buttons");
@@ -85,15 +85,17 @@ const modalView = (() => {
 
 
   // TASK MODAL.
-  const openTaskModal = (projects) => {
+  const openTaskModal = (projects, onSubmit) => {
+    const body = document.querySelector("body");
     const dialog = document.createElement("dialog");
     dialog.id = "taskModal";
     const form = document.createElement("form");
     form.id = "taskForm";
     form.method = "dialog";
 
-    const header = createHeaderSection();
+    const header = createHeaderSection("add task");
     const content = createContentSection();
+    const buttons = createButtonsSection();
     
     const titleInput = createInput("text", "taskTitle", "");
     const descriptionInput = createTextarea("taskDescription", "");
@@ -120,24 +122,100 @@ const modalView = (() => {
       ""        // temporarily.
     )
 
+    // Modal Construction.
     content.append(
       createField("title", titleInput),
       createField("description", descriptionInput),
       createField("due date", dateInput),
       createField("priority", prioritySelect),
       createField("project", projectSelect)
-    )
-  } 
+    );
+
+    form.append(
+      header,
+      content,
+      buttons
+    );
+
+    dialog.append(form);
+    body.append(dialog);
+
+
+    // Form Handler.
+    // const freshForm = form.cloneNode(true);
+    // form.replaceWith(freshForm);
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const data = {
+        title: document.querySelector("#taskTitle").value.trim(),
+        description: document.querySelector("#taskDescription").value.trim(),
+        dueDate: document.querySelector("#taskDueDate").value,
+        priority: document.querySelector("#taskPriority").value,
+        projectId: document.querySelector("#taskProject").value,
+      };
+
+      if (!data.title) return;    // minimal validation.
+
+      onSubmit(data);
+      dialog.remove();
+    });
+    
+    dialog.addEventListener("cancel", () => dialog.remove());
+    dialog.showModal();
+  };
 
 
   // PROJECT MODAL.
-  const openProjectModal = () => {
+  const openProjectModal = (onSubmit) => {
+    const body = document.querySelector("body");
     const dialog = document.createElement("dialog");
     dialog.id = "projectModal"
     const form = document.createElement("form");
     form.id = "projectForm";
     form.method = "dialog";
     
+    const header = createHeaderSection("add project");
+    const content = createContentSection();
+    const buttons = createButtonsSection();
+
+    const titleInput = createInput("text", "projectTitle");
+
+    content.append(
+      createField("title", titleInput)
+    );
+
+    form.append(
+      header,
+      content,
+      buttons
+    );
+
+    dialog.append(form);
+    body.append(dialog);
+
+    // Form Handler.
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const data = {
+        title: document.querySelector("#projectTitle").value.trim(),
+      };
+
+      if (!data.title) return;
+
+      onSubmit(data);
+      dialog.remove();
+    });
+
+    dialog.addEventListener("cancel", () => dialog.remove());
+    dialog.showModal();
+  };
+
+  return {
+    openTaskModal,
+    openProjectModal
   }
 
 })();
