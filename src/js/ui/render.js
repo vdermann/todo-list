@@ -9,35 +9,41 @@ import { modalView } from "./modalView";
 export const renderApp = (() => {
 
   // Helpers.
+  // Creates an object with the same interface that Project(),
+  // but without afecting the projectManager. It is built in memory.
   const buildVirtualProject = (title, todos) => ({
-    getProjectData: () => { id: title, title},
+    getProjectData: () => ({ id: title, title}),
     getListOfTodos: () => todos,
   });
 
+  // Returns a virtual object for "all" or "today", 
+  // or returns the object that corresponds to the provided id.
   const resolveCurrentProject = (projects, currentId) => {
-    if (currentId = "all") {
+    if (currentId === "all") {
       return buildVirtualProject("all", projects.flatMap(p => p.getListOfTodos()));
     }
 
-    if (currentId = "today") {
+    if (currentId === "today") {
       const today = new Date().toISOString().split("T")[0];
-      return buildVirtualProject(
-        "today",
-        projects.flatMap(p => p.getListOfTodos())
-                .filter(todo => todo.getTodoData().dueDate === today)
-      );
+      const todayTodos = projects
+      .flatMap((p) => p.getListOfTodos())
+      .filter((todo) => todo.getTodoData().dueDate === today);
+
+      return buildVirtualProject("today", todayTodos);
     }
 
     return projects.find(p => p.getProjectData().id === currentId) ?? buildVirtualProject("all", []);
-
   };
 
+
+
   const render = () => {
-    const root = document.querySelector("#app");
+    const root = document.querySelector("#app");  
     root.innerHTML = "";
   
     const projects = projectManager.getListOfProjects();
-    const studyTestProject = projectManager.getListOfProjects()[0];
+    const currentId = appState.getCurrentProjectId();
+    const currentProject = resolveCurrentProject(projects, currentId);
   
     const sidebarCallbacks = {
       onAddTask: () => {
@@ -69,7 +75,7 @@ export const renderApp = (() => {
   
     root.append(
       sidebarView.render(projects, sidebarCallbacks),
-      todoView.render(studyTestProject, todoCallbacks)
+      todoView.render(currentProject, todoCallbacks)
     );
   }
 
