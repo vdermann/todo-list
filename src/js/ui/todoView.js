@@ -8,7 +8,7 @@ export const todoView = (() => {
   
 
   // HEADER.
-  const createHeader = (projectTitle) => {
+  const createHeader = (projectTitle, callbacks) => {
     const wrapper = document.createElement("div");
     wrapper.classList.add("todos__details");
 
@@ -20,10 +20,12 @@ export const todoView = (() => {
     title.classList.add("todos__title");
     title.textContent = projectTitle;
 
-    const deleteBtn = document.createElement("button");
-    deleteBtn.classList.add("todos__button--delete");
+    const deleteProjectBtn = document.createElement("button");
+    deleteProjectBtn.classList.add("todos__button--delete");
+    deleteProjectBtn.innerHTML = ICONS.delete;
+    deleteProjectBtn.addEventListener("click", () => callbacks.onDeleteProject());
 
-    left.append(title, deleteBtn);
+    left.append(title, deleteProjectBtn);
 
     // Right section.
     const right = document.createElement("div");
@@ -41,6 +43,7 @@ export const todoView = (() => {
         btn.classList.add(`todos__filter-button--${filter}-priority`);
       }
 
+      btn.addEventListener("click", () => callbacks.onFilter(filter));
       right.append(btn);
     });
 
@@ -51,7 +54,7 @@ export const todoView = (() => {
 
 
   // TODO CARD.
-  const createTodoCard = (todo) => {
+  const createTodoCard = (todo, callbacks) => {
     const data = todo.getTodoData();
 
     const card = document.createElement("div");
