@@ -35,8 +35,10 @@ export const sidebarView = (() => {
 
 
   // Home.
-  const createHomeSection = () => {
-    const section = document.createElement("div");
+  const createHomeSection = (callbacks) => {
+    const defaultViews = ["all", "today"];
+
+    const section = document.createElement("div");  
     section.classList.add("sidebar__section");
 
     const title = document.createElement("p");
@@ -46,10 +48,11 @@ export const sidebarView = (() => {
     const list = document.createElement("ul");
     list.classList.add("sidebar__list");
 
-    list.append(
-      createListItem("all", "all"), 
-      createListItem("today", "today")
-    );
+    defaultViews.forEach(view => {
+      const li = createListItem(view, view);
+      li.addEventListener("click", () => callbacks.onSelectView(view)); // With the default views, the id is just the value of the string ("all", "today").
+      list.append(li);
+    });
 
     section.append(title, list);
 
@@ -58,7 +61,7 @@ export const sidebarView = (() => {
 
 
   // Projects.
-  const createProjectsSection = (listOfProjects) => {
+  const createProjectsSection = (listOfProjects, callbacks) => {
     const section = document.createElement("div");
     section.classList.add("sidebar__section");
 
@@ -70,8 +73,10 @@ export const sidebarView = (() => {
     list.classList.add("sidebar__list");
     
     listOfProjects.forEach(project => {
-      const data = project.getProjectData();
-      list.append(createListItem(data.title, data.id));
+      const { id, title } = project.getProjectData();
+      const li = createListItem(title, id)
+      li.addEventListener("click", () => callbacks.onSelectView(id));
+      list.append(li);
     });
 
     section.append(title, list);
@@ -87,8 +92,8 @@ export const sidebarView = (() => {
 
     root.append(
       createButtonsSection(callbacks),
-      createHomeSection(),
-      createProjectsSection(listOfProjects)
+      createHomeSection(callbacks),
+      createProjectsSection(listOfProjects, callbacks)
     );
 
     return root;
