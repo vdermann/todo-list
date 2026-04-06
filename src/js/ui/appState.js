@@ -2,11 +2,11 @@ export const appState = (() => {
   let currentProjectId = "all";
 
   const setCurrentProject = (id) => currentProjectId = id;
-  const getCurrentProject = () => currentProjectId;
+  const getCurrentProjectId = () => currentProjectId;
 
   return {
     setCurrentProject,
-    getCurrentProject
+    getCurrentProjectId
   }
 
 })();
