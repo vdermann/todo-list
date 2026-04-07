@@ -25,7 +25,11 @@ export const todoView = (() => {
     deleteProjectBtn.innerHTML = ICONS.delete;
     deleteProjectBtn.addEventListener("click", () => callbacks.onDeleteProject());
 
-    left.append(title, deleteProjectBtn);
+    if (projectTitle !== "all" && projectTitle !== "today") {
+      left.append(title, deleteProjectBtn);
+    } else {
+      left.append(title);
+    }
 
     // Right section.
     const right = document.createElement("div");
