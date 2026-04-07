@@ -5,9 +5,7 @@ import { todoView } from "./todoView";
 import { modalView } from "./modalView";
 
 
-
 export const renderApp = (() => {
-
   // Helpers.
   // Creates an object with the same interface that Project(),
   // but without afecting the projectManager. It is built in memory.
@@ -35,8 +33,15 @@ export const renderApp = (() => {
     return projects.find(p => p.getProjectData().id === currentId) ?? buildVirtualProject("all", []);
   };
 
+  const filterProject = (project, filter) => {
+    if (filter === "all") return project;
+    return buildVirtualProject(
+      project.getProjectData().title,
+      project.getListOfTodos().filter(t => t.getTodoData().priority === filter)
+    );
+  }
 
-
+  
   const render = () => {
     const root = document.querySelector("#app");  
     root.innerHTML = "";
@@ -69,8 +74,55 @@ export const renderApp = (() => {
       },
     };
   
+
     const todoCallbacks = {
-  
+      onDeleteProject: () => {
+        if (currentId === "all" || currentId === "today") return;
+        projectManager.deleteProject(currentId);
+        appState.setCurrentProject("all");
+        render();
+      },
+
+      onFilter: (filter) => {
+        const filtered = filterProject(currentProject, filter);
+        const todosContainer = root.querySelector(".todos");
+        root.replaceChild(todoView.render(filtered, todoCallbacks), todosContainer);
+      },
+
+      onToggle: (todoId) => {
+        const project = projectManager.getProjectByTodoId(todoId);
+        if (project) {
+          const todo = project
+          .getListOfTodos()
+          .find(t => t.getTodoData().id === todoId);
+          if (todo) todo.toggleCompleted()
+        }
+
+        render();
+      },
+
+      onSee: (todoId) => {
+        const project = projectManager.getProjectByTodoId(todoId);
+        if (project) {
+          const todo = project
+          .getListOfTodos()
+          .find(t => t.getTodoData().id === todoId);
+          if (todo) console.log(todo.getTodoData());
+        }
+        // Showing the details in the console for the time being,
+        // since I haven't created a modal yet.
+      },
+
+      onEdit: () => {
+
+      },
+
+      onDelete: (todoId) => {
+        const project = projectManager.getProjectByTodoId(todoId);
+        project.deleteTodo(todoId);
+        render();
+      },
+
     };
   
     root.append(
