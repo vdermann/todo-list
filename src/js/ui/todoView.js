@@ -73,6 +73,7 @@ export const todoView = (() => {
     checkbox.type = "checkbox";
     checkbox.classList.add("todos__checkbox");
     checkbox.checked = data.completed;
+    checkbox.addEventListener("change", () => callbacks.onToggle(data.id));
 
     const info = document.createElement("div");
     info.classList.add("todos__todo-information");
