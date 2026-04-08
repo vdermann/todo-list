@@ -84,8 +84,9 @@ export const modalView = (() => {
   }
 
 
+
   // TASK MODAL.
-  const openTaskModal = (projects, onSubmit) => {
+  const openTaskModal = (projects, onSubmit, existingData = null) => {
     const body = document.querySelector("body");
     const dialog = document.createElement("dialog");
     dialog.id = "taskModal";
@@ -93,13 +94,14 @@ export const modalView = (() => {
     form.id = "taskForm";
     form.method = "dialog";
 
-    const header = createHeaderSection("add task");
+    // Dynamic title depending on the mode.
+    const header = createHeaderSection(existingData ? "edit task" : "add task");
     const content = createContentSection();
     const buttons = createButtonsSection();
     
-    const titleInput = createInput("text", "taskTitle", "");
-    const descriptionInput = createTextarea("taskDescription", "");
-    const dateInput = createInput("date", "taskDueDate");
+    const titleInput = createInput("text", "taskTitle", existingData?.title ?? "");
+    const descriptionInput = createTextarea("taskDescription", existingData?.description ?? "");
+    const dateInput = createInput("date", "taskDueDate", existingData?.dueDate ?? "");
 
     const prioritySelect = createSelect(
       "taskPriority",
@@ -108,7 +110,7 @@ export const modalView = (() => {
         {value: "medium", label: "medium"},
         {value: "high", label: "high"}
       ],
-      "low"
+      existingData?.priority ?? "low"
     )
 
     const projectOptions = projects.map(p => {
@@ -119,8 +121,11 @@ export const modalView = (() => {
     const projectSelect = createSelect(
       "taskProject",
       projectOptions,
-      ""        // temporarily.
+      existingData?.projectId ?? (projectOptions[0]?.value ?? "")
     )
+
+    titleInput.required = true;
+    projectSelect.required = true;
 
     // Modal Construction.
     content.append(
@@ -140,11 +145,7 @@ export const modalView = (() => {
     dialog.append(form);
     body.append(dialog);
 
-
     // Form Handler.
-    // const freshForm = form.cloneNode(true);
-    // form.replaceWith(freshForm);
-
     form.addEventListener("submit", (e) => {
       e.preventDefault();
 
@@ -156,7 +157,10 @@ export const modalView = (() => {
         projectId: document.querySelector("#taskProject").value,
       };
 
-      if (!data.title) return;    // minimal validation.
+      // Minimal validation.
+      if (!data.title || !data.projectId) return;    
+      // If no date is provided, today's date is assigned.
+      if (!data.dueDate) data.dueDate = new Date().toISOString().split("T")[0]; 
 
       onSubmit(data);
       dialog.remove();
@@ -165,6 +169,7 @@ export const modalView = (() => {
     dialog.addEventListener("cancel", () => dialog.remove());
     dialog.showModal();
   };
+
 
 
   // PROJECT MODAL.
@@ -176,6 +181,7 @@ export const modalView = (() => {
     form.id = "projectForm";
     form.method = "dialog";
     
+    // Modal Construction.
     const header = createHeaderSection("add project");
     const content = createContentSection();
     const buttons = createButtonsSection();
