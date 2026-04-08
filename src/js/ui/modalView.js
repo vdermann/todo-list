@@ -87,6 +87,8 @@ export const modalView = (() => {
 
   // TASK MODAL.
   const openTaskModal = (projects, onSubmit, existingData = null) => {
+    const TODAY = new Date().toISOString().split("T")[0];
+
     const body = document.querySelector("body");
     const dialog = document.createElement("dialog");
     dialog.id = "taskModal";
@@ -126,6 +128,7 @@ export const modalView = (() => {
 
     titleInput.required = true;
     projectSelect.required = true;
+    dateInput.min = TODAY;
 
     // Modal Construction.
     content.append(
@@ -160,7 +163,7 @@ export const modalView = (() => {
       // Minimal validation.
       if (!data.title || !data.projectId) return;    
       // If no date is provided, today's date is assigned.
-      if (!data.dueDate) data.dueDate = new Date().toISOString().split("T")[0]; 
+      if (!data.dueDate) data.dueDate = TODAY;
 
       onSubmit(data);
       dialog.remove();
