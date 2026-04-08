@@ -5,19 +5,24 @@ export const Project = (projectTitle) => {
   const todos = [];
 
   const addTodo = (data) => {
-    const newTodo = Todo(
+    const todo = Todo(
       data.title,
       data.description,
       data.dueDate,
       data.priority
     );
 
-    todos.push(newTodo);
+    todos.push(todo);
   }
 
   const deleteTodo = (todoId) => {
     const index = todos.findIndex(todo => todo.getTodoData().id === todoId);
     if (index !== -1) todos.splice(index, 1);
+  }
+
+  const updateTodo = (todoId, data) => {
+    const todo = todos.find(todo => todo.getTodoData().id === todoId);
+    if (todo) todo.updateData(data);
   }
 
   const getListOfTodos = () => todos;
@@ -30,6 +35,7 @@ export const Project = (projectTitle) => {
   return {
     addTodo,
     deleteTodo,
+    updateTodo,
     getListOfTodos,
     getProjectData
   }
