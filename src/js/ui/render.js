@@ -52,13 +52,17 @@ export const renderApp = (() => {
   
     const sidebarCallbacks = {
       onAddTask: () => {
-        modalView.openTaskModal(projects, (data) => {
-          const project = projectManager.getProject(data.projectId)
-          if (project) {
-            project.addTodo(data);
-            render();
-          }
-        });
+        modalView.openTaskModal(
+          projects,
+          // onSubmit callback.
+          (data) => {
+            const project = projectManager.getProject(data.projectId);
+            if (project) {
+              project.addTodo(data);
+              render();
+            }
+          },
+        );
       },
       
       onAddProject: () => {
@@ -91,30 +95,47 @@ export const renderApp = (() => {
 
       onToggle: (todoId) => {
         const project = projectManager.getProjectByTodoId(todoId);
-        if (project) {
-          const todo = project
-          .getListOfTodos()
-          .find(t => t.getTodoData().id === todoId);
-          if (todo) todo.toggleCompleted()
-        }
+        const todo = project?.getListOfTodos().find(t => t.getTodoData().id === todoId);
+        if (todo) todo.toggleCompleted();
 
         render();
       },
 
       onSee: (todoId) => {
         const project = projectManager.getProjectByTodoId(todoId);
-        if (project) {
-          const todo = project
-          .getListOfTodos()
-          .find(t => t.getTodoData().id === todoId);
-          if (todo) console.log(todo.getTodoData());
-        }
+        const todo = project?.getListOfTodos().find(t => t.getTodoData().id === todoId);
+        if (todo) console.log(todo.getTodoData());
         // Showing the details in the console for the time being,
         // since I haven't created a modal yet.
       },
 
-      onEdit: () => {
+      onEdit: (todoId) => {
+        const project = projectManager.getProjectByTodoId(todoId);
+        const todo = project?.getListOfTodos().find(t => t.getTodoData().id === todoId);
+        if (!todo) return;
 
+        // Brings the existing data that belongs to 
+        // the todo with the provided id.
+        const existingData = {
+          ...todo.getTodoData(),
+          projectId: project.getProjectData().id
+        };
+
+        modalView.openTaskModal(
+          projects,
+          // onSubmit callback.
+          (data) => {
+            if (data.projectId !== existingData.projectId) {              // If the project has been changed.
+              project.deleteTodo(todoId);
+              projectManager.getProject(data.projectId)?.addTodo(data);   // It moves the entire todo to the new specified project.
+            } else {
+              project.updateTodo(todoId, data);
+            }
+            render();
+          },
+          // In case you want to edit.
+          existingData
+        )
       },
 
       onDelete: (todoId) => {
