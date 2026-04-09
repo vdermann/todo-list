@@ -42,6 +42,7 @@ export const modalView = (() => {
   const createButton = (text, id) => {
     const button = document.createElement("button");
     button.textContent = text;
+    button.type = "button";
     button.id = id;
     return button;
   };
@@ -57,6 +58,7 @@ export const modalView = (() => {
     title.textContent = titleText;
     const button = document.createElement("button");
     button.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#f5f5f5"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>`;
+    button.type = "button";
 
     header.append(title, button);
     return header;
@@ -72,14 +74,11 @@ export const modalView = (() => {
   }
 
   // Buttons.
-  const createButtonsSection = () => {
+  const createButtonsSection = (cancel, submit) => {
     const container = document.createElement("div");
     container.classList.add("modal__buttons");
-
-    container.append(
-      createButton("cancel", "cancelBtn"),
-      createButton("confirm", "submitBtn")
-    );
+    
+    container.append(cancel, submit);
     return container;
   }
 
@@ -88,18 +87,26 @@ export const modalView = (() => {
   // TASK MODAL.
   const openTaskModal = (projects, onSubmit, existingData = null) => {
     const TODAY = new Date().toISOString().split("T")[0];
-
     const body = document.querySelector("body");
+
     const dialog = document.createElement("dialog");
     dialog.id = "taskModal";
     const form = document.createElement("form");
     form.id = "taskForm";
     form.method = "dialog";
 
-    // Dynamic title depending on the mode.
-    const header = createHeaderSection(existingData ? "edit task" : "add task");
+    const cancelBtn = createButton("cancel", "cancelBtn");
+    const submitBtn = createButton("confirm", "submitBtn");
+    cancelBtn.addEventListener("click", () => dialog.remove());
+    submitBtn.type = "submit";
+
+    // Modal Construction.
+    const header = createHeaderSection(existingData ? "edit task" : "add task"); // Dynamic title depending on the mode.
     const content = createContentSection();
-    const buttons = createButtonsSection();
+    const buttons = createButtonsSection(cancelBtn, submitBtn);
+    
+    const closeModalBtn = header.querySelector("button");
+    closeModalBtn.addEventListener("click", () => dialog.remove());
     
     const titleInput = createInput("text", "taskTitle", existingData?.title ?? "");
     const descriptionInput = createTextarea("taskDescription", existingData?.description ?? "");
@@ -130,7 +137,7 @@ export const modalView = (() => {
     projectSelect.required = true;
     dateInput.min = TODAY;
 
-    // Modal Construction.
+    // Form content.
     content.append(
       createField("title", titleInput),
       createField("description", descriptionInput),
@@ -178,18 +185,28 @@ export const modalView = (() => {
   // PROJECT MODAL.
   const openProjectModal = (onSubmit) => {
     const body = document.querySelector("body");
+
     const dialog = document.createElement("dialog");
     dialog.id = "projectModal"
     const form = document.createElement("form");
     form.id = "projectForm";
     form.method = "dialog";
-    
+
+    const cancelBtn = createButton("cancel", "cancelBtn");
+    const submitBtn = createButton("confirm", "submitBtn");
+    cancelBtn.addEventListener("click", () => dialog.remove());
+    submitBtn.type = "submit";
+
     // Modal Construction.
     const header = createHeaderSection("add project");
     const content = createContentSection();
-    const buttons = createButtonsSection();
+    const buttons = createButtonsSection(cancelBtn, submitBtn);
+
+    const closeModalBtn = header.querySelector("button");
+    closeModalBtn.addEventListener("click", () => dialog.remove());
 
     const titleInput = createInput("text", "projectTitle");
+    titleInput.required = true;
 
     content.append(
       createField("title", titleInput)
