@@ -134,6 +134,7 @@ export const modalView = (() => {
     )
 
     titleInput.required = true;
+    titleInput.autofocus = true;
     projectSelect.required = true;
     dateInput.min = TODAY;
 
@@ -207,6 +208,7 @@ export const modalView = (() => {
 
     const titleInput = createInput("text", "projectTitle");
     titleInput.required = true;
+    titleInput.autofocus = true;
 
     content.append(
       createField("title", titleInput)
