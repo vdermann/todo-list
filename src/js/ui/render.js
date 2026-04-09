@@ -22,10 +22,10 @@ export const renderApp = (() => {
     }
 
     if (currentId === "today") {
-      const today = new Date().toISOString().split("T")[0];
+      const TODAY = new Date().toISOString().split("T")[0];
       const todayTodos = projects
       .flatMap((p) => p.getListOfTodos())
-      .filter((todo) => todo.getTodoData().dueDate === today);
+      .filter((todo) => todo.getTodoData().dueDate === TODAY);
 
       return buildVirtualProject("today", todayTodos);
     }
