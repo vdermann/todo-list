@@ -28,7 +28,7 @@
   --bg-checkbox: rgba(41, 47, 61, 0.4);
 
   /* hover */
-  --hv-card: rgba(41, 47, 61, 0.35);
+  --hv-card: rgba(41, 47, 61, 0.4);
   --hv-priority: rgba(41, 47, 61, 0.28);
 
 }
@@ -50,6 +50,7 @@ body {
   min-height: 100vh;
   display: grid;  
   grid-template-rows: auto 1fr;
+  overflow-x: hidden;
   /* place-items: center; */
 }
 
@@ -58,6 +59,9 @@ button {
   cursor: pointer;
 }
 
+li {
+  list-style: none;
+}
 
 /* -- Header -- */
 header > h1 {
@@ -144,7 +148,7 @@ main {
 .todos {
   display: grid;
   grid-template-rows: auto 1fr;
-  padding: 3rem 2rem 0 2rem;
+  padding: 3rem 2rem;
 }
 
 .todos__details {
@@ -212,9 +216,14 @@ main {
   align-items: center;
   background-color: var(--bg-card);
   padding: 1.3rem;
+} 
+
+.todos__todo--completed {
+  text-decoration: line-through;
+  opacity: .4;
 }
 
-.todos__todo:hover {
+.todos__todo:not(.todos__todo--completed):hover {
   background-color: var(--hv-card);
 }
 
@@ -236,6 +245,10 @@ main {
   border-radius: .3rem;
 }
 
+.todos__todo-button--not-allowed {
+  pointer-events: none;
+}
+
 .todos__todo-button--delete:hover > svg {
   fill: var(--red);
 }
@@ -250,11 +263,12 @@ input[type="checkbox"] {
   appearance: none;
   background-color: var(--bg-checkbox);
   margin: 0;
-
+  
   font: inherit;
   color: var(--white);
   width: 1.8rem;
   height: 1.8rem;
+  cursor: pointer;
   border: 1px solid var(--blue);
   border-radius: 0.3rem;
   transform: translateY(-0.075em);
@@ -345,7 +359,7 @@ dialog::backdrop {
     }
 
     input[type="date"]::-webkit-calendar-picker-indicator {
-      color: var(--white); /* Changes the icon color */
+      filter: invert(100%); /* Makes the calendar icon white, but just for Chrome */
     }
 
     > select {
