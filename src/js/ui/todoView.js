@@ -64,6 +64,7 @@ export const todoView = (() => {
     const card = document.createElement("div");
     card.classList.add("todos__todo", `todos__todo--${data.priority}-priority`);
     card.dataset.id = data.id;
+    if (data.completed) card.classList.add("todos__todo--completed")
 
     // Left section.
     const left = document.createElement("div");
@@ -73,7 +74,10 @@ export const todoView = (() => {
     checkbox.type = "checkbox";
     checkbox.classList.add("todos__checkbox");
     checkbox.checked = data.completed;
-    checkbox.addEventListener("change", () => callbacks.onToggle(data.id));
+    checkbox.addEventListener("change", () => {
+      callbacks.onToggle(data.id);
+      (checkbox.checked) ? card.classList.add("todos__todo--completed") : card.classList.remove("todos__todo--completed");
+    });
 
     const info = document.createElement("div");
     info.classList.add("todos__todo-information");
@@ -98,6 +102,7 @@ export const todoView = (() => {
       btn.classList.add("todos__todo-button", `todos__todo-button--${type}`)
       btn.innerHTML = ICONS[type];
       btn.addEventListener("click", handler);
+      (checkbox.checked) ? btn.classList.add("todos__todo-button--not-allowed") : card.classList.remove("todos__todo-button--not-allowed");
       return btn;
     }
 
