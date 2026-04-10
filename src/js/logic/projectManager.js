@@ -1,4 +1,5 @@
 import { Project } from "./project";
+import { storage } from "../storage/storage";
 
 export const projectManager = (() => {
   const projects = [];
@@ -6,12 +7,14 @@ export const projectManager = (() => {
   const addProject = (projectTitle) => {
     const newProject = Project(projectTitle);
     projects.push(newProject);
+    storage.save(projects);
     return newProject;
   };
 
   const deleteProject = (projectId) => {
     const index = projects.findIndex(project => project.getProjectData().id === projectId);
     if (index !== -1) projects.splice(index, 1)
+    storage.save(projects);
   };
 
   const getListOfProjects = () => projects;
@@ -27,12 +30,31 @@ export const projectManager = (() => {
     );
   };
 
+  // Gets the plain data and rebuilds the real objects.
+  const hydrate = (plainProjects) => {      // plainProjects is just the data that storage.load() returns.
+    plainProjects.forEach((plainProject) => {
+      const project = Project(plainProject.title, plainProject.id);
+
+      plainProject.todos.forEach((plainTodo) => {
+        project.addTodo(plainTodo, plainTodo.id, plainTodo.completed);
+      });  
+
+      projects.push(project);
+    });
+  }
+
+  const save = () => storage.save(projects);
+
   return {
     addProject,
     deleteProject,
     getListOfProjects,
     getProject,
-    getProjectByTodoId
+    getProjectByTodoId,
+
+    // For local Storage
+    hydrate,
+    save
   };
 
 })();
