@@ -1,15 +1,20 @@
 import { Todo } from "./todo";
 
-export const Project = (projectTitle) => {
-  const id = crypto.randomUUID();
+export const Project = (projectTitle, existingId = null) => {
+  // FOR localStorage:
+  // It accepts an external ID instead of always generating a new one, because otherwise, 
+  // when reloading the page, each object would have a different ID than the one that was saved.
+  const id = existingId ?? crypto.randomUUID();   
   const todos = [];
 
-  const addTodo = (data) => {
+  const addTodo = (data, existingId = null, existingCompleted = false) => {
     const todo = Todo(
       data.title,
       data.description,
       data.dueDate,
-      data.priority
+      data.priority,
+      existingId,
+      existingCompleted
     );
 
     todos.push(todo);
