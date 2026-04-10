@@ -59,6 +59,7 @@ export const renderApp = (() => {
             const project = projectManager.getProject(data.projectId);
             if (project) {
               project.addTodo(data);
+              projectManager.save();
               render();
             }
           },
@@ -68,6 +69,7 @@ export const renderApp = (() => {
       onAddProject: () => {
         modalView.openProjectModal((data) => {
           projectManager.addProject(data.title);
+          projectManager.save();
           render();
         });
       },
@@ -84,6 +86,7 @@ export const renderApp = (() => {
         if (currentId === "all" || currentId === "today") return;
         projectManager.deleteProject(currentId);
         appState.setCurrentProject("all");
+        projectManager.save();
         render();
       },
 
@@ -97,7 +100,7 @@ export const renderApp = (() => {
         const project = projectManager.getProjectByTodoId(todoId);
         const todo = project?.getListOfTodos().find(t => t.getTodoData().id === todoId);
         if (todo) todo.toggleCompleted();
-
+        projectManager.save();
         render();
       },
 
@@ -131,6 +134,7 @@ export const renderApp = (() => {
             } else {
               project.updateTodo(todoId, data);
             }
+            projectManager.save();
             render();
           },
           // In case you want to edit.
@@ -141,6 +145,7 @@ export const renderApp = (() => {
       onDelete: (todoId) => {
         const project = projectManager.getProjectByTodoId(todoId);
         project.deleteTodo(todoId);
+        projectManager.save();
         render();
       },
 
