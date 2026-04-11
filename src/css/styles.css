@@ -209,6 +209,13 @@ main {
   gap: 1rem;
 }
 
+.todos__message {
+  padding: 1.4rem;
+  border-left: 3px solid var(--darkest-blue);
+  font-size: var(--font-size-sm);
+  background-color: var(--bg-card);
+}
+
 /* todos cards */
 .todos__todo {
   display: flex; 

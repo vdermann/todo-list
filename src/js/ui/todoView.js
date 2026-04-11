@@ -123,6 +123,13 @@ export const todoView = (() => {
     const container = document.createElement("div");
     container.classList.add("todos__container");
 
+    if (!todos.length) {
+      const text = document.createElement("p");
+      text.textContent = "You are free here!";
+      text.classList.add("todos__message");
+      container.append(text);
+    }
+
     todos.forEach(todo => {
       container.append(createTodoCard(todo, callbacks));
     })
