@@ -107,9 +107,14 @@ export const renderApp = (() => {
       onSee: (todoId) => {
         const project = projectManager.getProjectByTodoId(todoId);
         const todo = project?.getListOfTodos().find(t => t.getTodoData().id === todoId);
-        if (todo) console.log(todo.getTodoData());
-        // Showing the details in the console for the time being,
-        // since I haven't created a modal yet.
+        if (!todo) return;
+
+        const existingData = {
+          ...todo.getTodoData(),
+          projectTitle: project.getProjectData().title,
+        };
+
+        modalView.seeTaskModal(existingData);
       },
 
       onEdit: (todoId) => {

@@ -9,13 +9,19 @@ export const modalView = (() => {
     return p;
   }
 
-  // Creation of the Elements for the Form.
+  // Creation of the Elements for the Modals.
   const createInput = (type, id, value = "") => {
     const input = document.createElement("input");
     input.type = type;
     input.id = id;
     input.value = value;
     return input;
+  }
+
+  const createParagraph = (value = "") => {
+    const paragraph = document.createElement("p");
+    paragraph.textContent = value;
+    return paragraph;
   }
 
   const createTextarea = (id, value = "") => {
@@ -81,7 +87,6 @@ export const modalView = (() => {
     const container = document.createElement("div");
     container.classList.add("modal__content");
 
-    container.append();
     return container;
   }
 
@@ -196,6 +201,46 @@ export const modalView = (() => {
 
 
 
+  // SEE TASK MODAL.
+  const seeTaskModal = (existingData) => {
+    console.log(existingData)
+
+    const body = document.querySelector("body");
+    const dialog = document.createElement("dialog");
+
+    // Modal Construction.
+    const header = createHeaderSection("task information");
+    const content = createContentSection();
+
+    const closeModalBtn = header.querySelector("button");
+    closeModalBtn.addEventListener("click", () => dialog.remove());
+
+    const { title, description, dueDate, priority, projectTitle } = existingData;
+
+    console.log(title)
+
+    const titleParagraph = createParagraph(title);
+    const descriptionParagraph = createParagraph(description);
+    const dueDateParagraph = createParagraph(dueDate);
+    const priorityParagraph = createParagraph(priority);
+    const projectTitleParagraph = createParagraph(projectTitle);
+
+    content.append(
+      createField("title:", titleParagraph),
+      createField("description:", descriptionParagraph),
+      createField("due date:", dueDateParagraph),
+      createField("priority:", priorityParagraph),
+      createField("project:", projectTitleParagraph)
+    );
+
+    dialog.append(header, content);
+    body.append(dialog);
+
+    dialog.addEventListener("cancel", () => dialog.remove());
+    dialog.showModal();
+  }
+
+
   // PROJECT MODAL.
   const openProjectModal = (onSubmit) => {
     const body = document.querySelector("body");
@@ -256,6 +301,7 @@ export const modalView = (() => {
 
   return {
     openTaskModal,
+    seeTaskModal,
     openProjectModal
   }
 
