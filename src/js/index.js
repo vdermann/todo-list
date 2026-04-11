@@ -6,7 +6,6 @@ import { storage } from "./storage/storage";
 const saved = storage.load();
  
 if (saved) {
-  console.log(saved)
   projectManager.hydrate(saved);
 
 } else {

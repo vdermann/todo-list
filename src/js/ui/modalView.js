@@ -9,7 +9,7 @@ export const modalView = (() => {
     return p;
   }
 
-  // Inputs Generators.
+  // Creation of the Elements for the Form.
   const createInput = (type, id, value = "") => {
     const input = document.createElement("input");
     input.type = type;
@@ -26,9 +26,20 @@ export const modalView = (() => {
     return textarea;
   }
 
-  const createSelect = (id, options, selectedValue = "") => {
+  const createSelect = (id, options, selectedValue = "", placeholder = null) => {
     const select = document.createElement("select");
     select.id = id;
+
+    if (placeholder) {
+      const opt = document.createElement("option");
+      opt.value = "";
+      opt.textContent = placeholder;
+      opt.disabled = true;
+      opt.hidden = true;
+      opt.selected = !selectedValue; // Selected only if there is no previous value.
+      select.append(opt);
+    }
+
     options.forEach(({value, label}) => {
       const opt = document.createElement("option");
       opt.value = value;
@@ -36,6 +47,7 @@ export const modalView = (() => {
       if (value === selectedValue) opt.selected = true;
       select.append(opt);
     });
+
     return select;
   }
 
@@ -130,7 +142,8 @@ export const modalView = (() => {
     const projectSelect = createSelect(
       "taskProject",
       projectOptions,
-      existingData?.projectId ?? (projectOptions[0]?.value ?? "")
+      existingData?.projectId ?? "",
+      "Select a project",
     )
 
     titleInput.required = true;
