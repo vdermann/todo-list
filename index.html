@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="197e3a8b2464ece05a60.css">
+  <title>Todo List</title>
+<script defer src="main.js"></script></head>
+<body>
+  <header>
+    <h1>todo list</h1>
+  </header>
+
+  <main id="app">
+    <!-- <aside class="sidebar">
+      <div class="sidebar__buttons">
+        <button class="sidebar__button" onclick="document.getElementById('addTaskModal').showModal()">task</button>
+        <button class="sidebar__button" onclick="document.getElementById('addProjectModal').showModal()">project</button>
+      </div>
+      <div class="sidebar__section">
+        <p class="sidebar__title">home</p>
+        <ul class="sidebar__list">
+          <li class="sidebar__item">all</li>
+          <li class="sidebar__item">today</li>
+        </ul>
+      </div>
+      <div class="sidebar__section">
+        <p class="sidebar__title">projects</p>
+        <ul class="sidebar__list">
+          <li class="sidebar__item">study</li>
+          <li class="sidebar__item">gym</li>
+          <li class="sidebar__item">yoga</li>
+        </ul>
+      </div>
+    </aside>
+
+    <div class="todos">
+      <div class="todos__details">
+        <div class="todos__left-container">
+          <h2 class="todos__title">all</h2>
+          <button class="todos__button--delete">
+            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"/></svg>
+          </button>
+        </div>
+        <div class="todos__right-container">
+          <button class="todos__filter-button">all</button>
+          <button class="todos__filter-button todos__filter-button--low-priority">low</button>
+          <button class="todos__filter-button todos__filter-button--medium-priority">medium</button>
+          <button class="todos__filter-button todos__filter-button--high-priority">high</button>
+        </div>
+      </div>
+
+      <div class="todos__container">
+        <div class="todos__todo todos__todo--medium-priority">
+          <div class="todos__left-container">
+            <input class="todos__checkbox" type="checkbox">
+            <div class="todos__todo-information">
+              <p class="todos__todo-due-date">25-10-2025</p>
+              <p class="todos__todo-title">study one hour</p>
+            </div>
+          </div>
+          <div class="todos__right-container">
+            <button class="todos__todo-button todos__todo-button--see">
+              <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="m62-460-42-42 117-118H40v-60h200v200h-60v-97L62-460Zm218-260v-200h60v98l117-118 43 43-118 117h98v60H280ZM593-40q-24 0-46-9t-39-26L304-280l30-31q16-16 37.5-21.5t42.5.5l66 19v-327q0-17 11.5-28.5T520-680q17 0 28.5 11.5T560-640v433l-97-27 102 102q5 5 12.5 8.5T593-120h167q33 0 56.5-23.5T840-200v-160q0-17 11.5-28.5T880-400q17 0 28.5 11.5T920-360v160q0 66-47 113T760-40H593Zm7-280v-160q0-17 11.5-28.5T640-520q17 0 28.5 11.5T680-480v160h-80Zm120 0v-120q0-17 11.5-28.5T760-480q17 0 28.5 11.5T800-440v120h-80Zm-20 80Z"/></svg>
+            </button>
+            <button class="todos__todo-button todos__todo-button--edit">
+              <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M200-200h57l391-391-57-57-391 391v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></svg>
+            </button>
+            <button class="todos__todo-button todos__todo-button--delete">
+              <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div> -->
+  </main> 
+
+  <!-- dialogs -->
+  <!-- <dialog id="addTaskModal">
+    <form id="taskForm" method="dialog">
+      <div class="modal__header">
+        <h3>add task</h3>
+        <button>
+          <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#f5f5f5"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>
+        </button>
+      </div>
+      <div class="modal__content">
+        <p>
+          <label for="title">title</label>
+          <input type="text" id="title">
+        </p>
+        <p>
+          <label for="description">description</label>
+          <textarea name="" id="description" rows="4"></textarea>
+        </p>
+        <p>
+          <label for="dueDate">due date</label>
+          <input type="date" name="" id="dueDate">
+        </p>
+        <p>
+          <label for="priority">priority</label>
+          <select name="" id="priority">
+            <option value="low">low</option>
+            <option value="medium">medium</option>
+            <option value="high">high</option>
+          </select>
+        </p>
+        <p>
+          <label for="project">project</label>
+          <select name="" id="project">
+            <option value="study">study</option>
+            <option value="gym">gym</option>
+            <option value="yoga">yoga</option>
+          </select>
+        </p>
+      </div>
+      <div class="modal__buttons">
+        <button>cancel</button>
+        <button type="submit">add</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="addProjectModal">
+    <form id="projectForm" method="dialog">
+      <div class="modal__header">
+        <h3>add project</h3>
+        <button>
+          <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#f5f5f5"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>
+        </button>
+      </div>
+      <div class="modal__content">
+        <p>
+          <label for="projectTitle">title</label>
+          <input type="text" id="projectTitle">
+        </p>
+      </div>
+      <div class="modal__buttons">
+        <button>cancel</button>
+        <button>add</button>
+      </div>
+    </form>
+  </dialog> -->
+</body>
+</html>
